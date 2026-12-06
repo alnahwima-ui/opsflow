@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpsFlow is a lightweight open-source operations dashboard for teams managing delivery operations, riders, and performance.">
+  <title>OpsFlow — Operations Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">O</span><span>OpsFlow</span></div>
+    <div class="workspace"><span class="dot"></span> Demo workspace</div>
+    <nav>
+      <a class="active" href="#overview">▦ <span>Overview</span></a>
+      <a href="#riders">♙ <span>Riders</span></a>
+      <a href="#activity">↗ <span>Activity</span></a>
+    </nav>
+    <div class="side-note"><strong>Open source</strong><p>Simple tools for clearer daily operations.</p><a href="https://github.com/alnahwima-ui" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+    <div class="user"><div class="avatar">A</div><div><strong>Admin</strong><small>Workspace owner</small></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><p class="eyebrow">WORKSPACE / OPERATIONS</p><h1>Overview</h1></div><div class="top-actions"><span class="live"><i></i> Demo data</span><button class="btn btn-dark" id="addTop">＋ Add rider</button></div></header>
+    <section class="welcome"><div><p class="eyebrow light">MONDAY · OPERATIONS SNAPSHOT</p><h2>Good work starts with<br>clear visibility.</h2><p>Track your team, review activity, and spot what needs attention.</p></div><div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card"><span>TEAM HEALTH</span><strong>On track</strong><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-head"><span>Active riders</span><b class="metric-icon">♙</b></div><strong id="activeCount">0</strong><small>Currently marked active</small></article>
+      <article class="metric"><div class="metric-head"><span>Total riders</span><b class="metric-icon">◎</b></div><strong id="totalCount">0</strong><small>In your team directory</small></article>
+      <article class="metric"><div class="metric-head"><span>Completed orders</span><b class="metric-icon">✓</b></div><strong id="ordersCount">0</strong><small>Demo records entered</small></article>
+      <article class="metric"><div class="metric-head"><span>Team completion</span><b class="metric-icon">↗</b></div><strong id="completionRate">0%</strong><small>Completed / recorded orders</small></article>
+    </section>
+    <section class="panel" id="riders">
+      <div class="panel-head"><div><p class="eyebrow">PEOPLE</p><h3>Rider directory</h3><p class="sub">A simple view of your team's current status.</p></div><button class="btn btn-outline" id="addButton">＋ Add rider</button></div>
+      <div class="toolbar"><label class="search">⌕ <input id="search" placeholder="Search riders..." aria-label="Search riders"></label><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Active">Active</option><option value="On leave">On leave</option><option value="Inactive">Inactive</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>RIDER</th><th>STATUS</th><th>ORDERS</th><th>COMPLETION</th><th></th></tr></thead><tbody id="riderRows"></tbody></table><div id="empty" class="empty" hidden>No riders match your search. Add a rider to get started.</div></div>
+      <div class="table-foot"><span id="rowCount">0 riders</span><button class="text-btn" id="export">Export CSV ↓</button></div>
+    </section>
+    <section class="panel activity" id="activity"><div class="panel-head"><div><p class="eyebrow">RECENT UPDATES</p><h3>Activity log</h3></div><span class="tag">Local demo</span></div><div id="activityList"></div></section>
+    <footer>OpsFlow · Open-source starter project · Data stays in this browser</footer>
+  </main>
+  <dialog id="riderDialog"><form method="dialog" id="riderForm"><div class="dialog-head"><div><p class="eyebrow">TEAM DIRECTORY</p><h3 id="dialogTitle">Add a rider</h3></div><button class="close" value="cancel" aria-label="Close">×</button></div><label>Full name<input name="name" required maxlength="60" placeholder="e.g. Alex Morgan"></label><label>Email<input name="email" type="email" maxlength="100" placeholder="alex@example.com"></label><div class="form-row"><label>Status<select name="status"><option>Active</option><option>On leave</option><option>Inactive</option></select></label><label>Orders<input name="orders" type="number" min="0" max="100000" value="0"></label></div><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-dark" id="saveRider" value="default">Save rider</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
